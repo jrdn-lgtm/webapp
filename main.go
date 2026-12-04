@@ -1,0 +1,39 @@
+package main
+
+import (
+	"html/template"
+	"net/http"
+	"github.com/gorilla/mux"
+)
+
+func renderTemplate(w http.ResponseWriter, templ string, data interface{})  {
+	t, err := template.ParseFile("template/" + tmpl + ".html")
+	if err != nil {
+		http.Error(w, err,(), http.StatusInternalServerError)
+		return
+	}
+	t.Execute(w, data)
+}
+
+func homeHandler(w http.ResponseWriter, r *http.Request)  {
+	renderTemplate(w, "index", nil)
+	}
+
+	func aboutHadler(w http.ResponseWriter, r *http.Request)  {
+		renderTemplate(w, "about", nil)
+	}
+
+func helloHandler(w http.ResponseWriter, r *http.request)  {
+	vars := mux.vars(r)
+	name := vars["name"]
+	renderTemplate(w, "hello", map[string]string{"name": name})
+}
+
+func main()  {
+	r := mux.NewRouter()
+	r.HandlerFunc("/", homeHandler)
+	r.HandlerFunc("/about", aboutHadler)
+	r.HandlerFunc("/hello/{name}", helloHandler)
+
+	http.ListenAndServe(":8000", r)
+}
