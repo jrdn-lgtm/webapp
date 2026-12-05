@@ -6,10 +6,10 @@ import (
 	"github.com/gorilla/mux"
 )
 
-func renderTemplate(w http.ResponseWriter, templ string, data interface{})  {
+func renderTemplate(w http.ResponseWriter, tmpl string, data interface{})  {
 	t, err := template.ParseFile("template/" + tmpl + ".html")
 	if err != nil {
-		http.Error(w, err,(), http.StatusInternalServerError)
+		http.Error(w, err,error(), http.StatusInternalServerError)
 		return
 	}
 	t.Execute(w, data)
@@ -26,7 +26,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request)  {
 func helloHandler(w http.ResponseWriter, r *http.request)  {
 	vars := mux.vars(r)
 	name := vars["name"]
-	renderTemplate(w, "hello", map[string]string{"name": name})
+	renderTemplate(w, "hello", map[string]string{"Name": name})
 }
 
 func main()  {
